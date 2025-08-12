@@ -47,7 +47,7 @@ jobs:
     steps:
       - name: Get token
         id: get-token
-        uses: actions/create-github-app-token@v1
+        uses: actions/create-github-app-token@v2
         with:
           app-id: ${{ vars.PENNY_APP_ID }}
           private-key: ${{ secrets.PENNY_APP_PRIVATE_KEY }}
@@ -60,7 +60,7 @@ jobs:
           path: toolbox
           fail-on-cache-miss: true
       - name: Clone pregenerated template repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: vapor/${{ matrix.repository }}
           path: template-repo
