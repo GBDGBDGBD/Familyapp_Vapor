@@ -28,14 +28,14 @@ jobs:
         run: 'echo "tag=$(curl -fsSL "https://api.github.com/repos/vapor/toolbox/releases/latest" | jq -r .tag_name)" >>"${GITHUB_OUTPUT}"'
       - name: Check cache
         id: check
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           key: ${{ env.SWIFT_IMAGE }}-vapor-toolbox-${{ steps.latest.outputs.tag }}
           path: toolbox
           lookup-only: true
       - name: Check out latest toolbox
         if: ${{ !steps.check.outputs.cache-hit }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           repository: vapor/toolbox
           ref: ${{ steps.latest.outputs.tag }}
@@ -85,7 +85,7 @@ jobs:
     steps:
       - name: Get cached toolbox
         id: get-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           key: ${{ needs.cache-toolbox.outputs.cache_key }}
           path: toolbox
@@ -136,7 +136,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Get cached toolbox
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           key: ${{ needs.cache-toolbox.outputs.cache_key }}
           path: toolbox
